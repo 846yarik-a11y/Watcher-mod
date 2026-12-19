@@ -7,6 +7,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Put files into the right folders
+        run: |
+          J=src/main/java/com/watcher
+          A=src/main/resources/assets/watcher
+          mkdir -p $J src/main/resources/META-INF $A/lang $A/models/item $A/textures/entity $A/sounds
+          mv -f ./*.java $J/ 2>/dev/null || true
+          mv -f neoforge.mods.toml src/main/resources/META-INF/ 2>/dev/null || true
+          mv -f sounds.json $A/ 2>/dev/null || true
+          mv -f en_us.json $A/lang/ 2>/dev/null || true
+          mv -f watcher_spawn_egg.json $A/models/item/ 2>/dev/null || true
+          mv -f black.png watcher.png watcher_eyes.png $A/textures/entity/ 2>/dev/null || true
+          mv -f ./*.ogg $A/sounds/ 2>/dev/null || true
+          find src -type f | sort
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
