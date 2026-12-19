@@ -1,0 +1,5 @@
+{
+  "music":   { "sounds": [ { "name": "watcher:lobotomy", "stream": true } ] },
+  "scream":  { "sounds": [ { "name": "minecraft:entity.enderman.scream", "type": "event" } ] },
+  "whisper": { "sounds": [ { "name": "minecraft:ambient.cave", "type": "event" } ] }
+}
